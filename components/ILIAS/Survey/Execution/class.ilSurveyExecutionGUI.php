@@ -658,10 +658,13 @@ class ilSurveyExecutionGUI
             } else {
                 $txt = $this->lng->txt("survey_execution_exit");
             }
-            $this->gui->button(
-                $txt,
-                $this->ctrl->getLinkTarget($this, "exitSurvey")
-            )->toToolbar();
+
+            if($ilUser->getId() !== ANONYMOUS_USER_ID) {
+                $this->gui->button(
+                    $txt,
+                    $this->ctrl->getLinkTarget($this, "exitSurvey")
+                )->toToolbar();
+            }
 
             if ($this->object->getOutro() !== '') {
                 $f = $this->gui->ui()->factory();
