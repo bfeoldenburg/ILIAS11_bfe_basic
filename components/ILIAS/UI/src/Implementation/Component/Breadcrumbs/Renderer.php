@@ -31,6 +31,9 @@ class Renderer extends AbstractComponentRenderer
      */
     public function render(Component\Component $component, RendererInterface $default_renderer): string
     {
+        global $DIC;
+        $ilUser = $DIC->user();
+
         if (!$component instanceof Component\Breadcrumbs\Breadcrumbs) {
             $this->cannotHandleComponent($component);
         }
@@ -40,11 +43,19 @@ class Renderer extends AbstractComponentRenderer
         $tpl->setVariable("ARIA_LABEL", $this->txt('breadcrumbs_aria_label'));
         foreach ($component->getItems() as $key => $crumb) {
             $tpl->setCurrentBlock("crumbs");
-            $tpl->setVariable("CRUMB", $default_renderer->render($crumb));
-            if (!preg_match('/[a-zA-Z0-9\ ]$/', $crumb->getLabel())
-                && ($key === array_key_last($component->getItems()))) {
-                $tpl->setCurrentBlock("lrmmark");
-                $tpl->setVariable("LRMMARK", htmlspecialchars_decode("&lrm;", ENT_HTML5));
+            if (!($ilUser->getId() == ANONYMOUS_USER_ID)) {
+                $tpl->setVariable("CRUMB", $default_renderer->render($crumb));
+                if (!preg_match('/[a-zA-Z0-9\ ]$/', $crumb->getLabel())
+                    && ($key === array_key_last($component->getItems()))) {
+                    $tpl->setCurrentBlock("lrmmark");
+                    $tpl->setVariable("LRMMARK", htmlspecialchars_decode("&lrm;", ENT_HTML5));
+                }
+            } else {
+                if (!preg_match('/[a-zA-Z0-9\ ]$/', $crumb->getLabel())
+                    && ($key === array_key_last($component->getItems()))) {
+                    $tpl->setCurrentBlock("lrmmark");
+                    $tpl->setVariable("LRMMARK", $crumb->getLabel());
+                }
             }
             $tpl->parseCurrentBlock();
         }
