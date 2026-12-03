@@ -88,7 +88,7 @@ class Renderer extends AbstractComponentRenderer
             $dropdown = $this->convertBreadcrumbsToDropdownLocator($breadcrumbs);
             if (!($ilUser->getId() == ANONYMOUS_USER_ID)) {
                 $tpl->setVariable('HEADER_BREADCRUMBS', $default_renderer->render($dropdown));
-            else {
+            } else {
                 $tpl->setVariable('HEADER_BREADCRUMBS', '');
             }
         }
