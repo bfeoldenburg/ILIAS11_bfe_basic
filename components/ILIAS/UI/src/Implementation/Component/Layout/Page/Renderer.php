@@ -50,6 +50,9 @@ class Renderer extends AbstractComponentRenderer
         Component\Layout\Page\Standard $component,
         RendererInterface $default_renderer
     ): string {
+        global $DIC;
+        $ilUser = $DIC->user();
+
         $tpl = $this->getTemplate("tpl.standardpage.html", true, true);
 
         $tpl->setVariable('FAVICON_PATH', $component->getFaviconPath());
@@ -83,7 +86,11 @@ class Renderer extends AbstractComponentRenderer
             $tpl->setVariable('BREADCRUMBS', $default_renderer->render($breadcrumbs));
 
             $dropdown = $this->convertBreadcrumbsToDropdownLocator($breadcrumbs);
-            $tpl->setVariable('HEADER_BREADCRUMBS', $default_renderer->render($dropdown));
+            if (!($ilUser->getId() == ANONYMOUS_USER_ID)) {
+                $tpl->setVariable('HEADER_BREADCRUMBS', $default_renderer->render($dropdown));
+            else {
+                $tpl->setVariable('HEADER_BREADCRUMBS', '');
+            }
         }
         if ($component->hasLogo()) {
             $tpl->setVariable('LOGO', $default_renderer->render($component->getLogo()));
