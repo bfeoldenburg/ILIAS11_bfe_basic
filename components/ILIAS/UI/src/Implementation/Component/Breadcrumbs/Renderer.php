@@ -51,10 +51,11 @@ class Renderer extends AbstractComponentRenderer
                     $tpl->setVariable("LRMMARK", htmlspecialchars_decode("&lrm;", ENT_HTML5));
                 }
             } else {
+                $tpl->setVariable("CRUMB", $crumb->getLabel());
                 if (!preg_match('/[a-zA-Z0-9\ ]$/', $crumb->getLabel())
                     && ($key === array_key_last($component->getItems()))) {
                     $tpl->setCurrentBlock("lrmmark");
-                    $tpl->setVariable("LRMMARK", $crumb->getLabel());
+                    $tpl->setVariable("LRMMARK", htmlspecialchars_decode("&lrm;", ENT_HTML5));
                 }
             }
             $tpl->parseCurrentBlock();
