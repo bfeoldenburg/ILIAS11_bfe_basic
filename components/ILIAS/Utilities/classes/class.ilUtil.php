@@ -1489,22 +1489,22 @@ class ilUtil
         return $result;
     }
 
-    public static function __isUserInArray(array $a_unames): bool
-    {
-        global $DIC;
-        $ilUser = $DIC->user();
+    // public static function __isUserInArray(array $a_unames): bool
+    // {
+    //     global $DIC;
+    //     $ilUser = $DIC->user();
 
-        $uLogin = $ilUser->getLoginByUserId($ilUser->getId());
-        if (in_array($uLogin,$a_unames)) {
-            return true;
-        }
-        if (in_array('anon',$a_unames)) {
-            if ($ilUser->getId() == ANONYMOUS_USER_ID) {
-                return true;
-            }
-        }
-        return false;
-    }
+    //     $uLogin = $ilUser->getLoginByUserId($ilUser->getId());
+    //     if (in_array($uLogin,$a_unames)) {
+    //         return true;
+    //     }
+    //     if (in_array('anon',$a_unames)) {
+    //         if ($ilUser->getId() == ANONYMOUS_USER_ID) {
+    //             return true;
+    //         }
+    //     }
+    //     return false;
+    // }
 
     public static function isRoleMember(array $a_rnames): bool
     {
